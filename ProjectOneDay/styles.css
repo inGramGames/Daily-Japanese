@@ -1,0 +1,490 @@
+:root {
+  color-scheme: dark;
+  --ink: #f8f2e8;
+  --muted: #c9bdcb;
+  --night: #081525;
+  --panel: rgba(11, 18, 32, 0.74);
+  --panel-strong: rgba(255, 247, 231, 0.12);
+  --line: rgba(255, 255, 255, 0.18);
+  --amber: #ffbd6b;
+  --sakura: #ff8fab;
+  --teal: #59d6c5;
+  --violet: #9087ff;
+  --shadow: 0 28px 80px rgba(0, 0, 0, 0.42);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--night);
+}
+
+button {
+  font: inherit;
+}
+
+.app {
+  min-height: 100svh;
+  height: 100svh;
+  display: grid;
+  align-items: center;
+  padding: clamp(12px, 3svh, 32px);
+  background:
+    linear-gradient(90deg, rgba(6, 12, 23, 0.96) 0%, rgba(6, 12, 23, 0.84) 34%, rgba(6, 12, 23, 0.22) 70%),
+    linear-gradient(0deg, rgba(255, 143, 171, 0.12), rgba(89, 214, 197, 0.1)),
+    url("assets/anime-study.png") center / cover no-repeat;
+}
+
+.widget {
+  width: min(100%, 470px);
+  max-height: calc(100svh - clamp(24px, 6svh, 64px));
+  padding: clamp(14px, 2.4svh, 24px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+  overflow: visible;
+}
+
+.widget__topline,
+.word-panel__header,
+.quiz-panel__header,
+.reading-row,
+.action-row,
+.stats {
+  display: flex;
+  align-items: center;
+}
+
+.widget__topline,
+.word-panel__header,
+.quiz-panel__header {
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.eyebrow,
+.date,
+.challenge-day,
+.label,
+.stats p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.2;
+}
+
+.eyebrow {
+  color: var(--teal);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.top-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.challenge-day {
+  min-height: 26px;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border: 1px solid rgba(89, 214, 197, 0.34);
+  border-radius: 8px;
+  color: var(--teal);
+  background: rgba(89, 214, 197, 0.1);
+  font-weight: 800;
+}
+
+.hero-copy {
+  margin: clamp(12px, 2svh, 22px) 0 clamp(12px, 2.2svh, 24px);
+}
+
+.hero-copy h1 {
+  margin: 0;
+  max-width: 15ch;
+  font-size: clamp(1.72rem, 4.6svh, 2.35rem);
+  line-height: 1.02;
+  letter-spacing: 0;
+}
+
+.hero-copy p {
+  margin: 10px 0 0;
+  max-width: 35ch;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.word-panel,
+.quiz-panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-strong);
+}
+
+.word-panel {
+  padding: clamp(14px, 2.1svh, 20px);
+}
+
+.quiz-panel {
+  margin-top: clamp(8px, 1.5svh, 14px);
+  padding: clamp(12px, 1.8svh, 16px);
+}
+
+#wordKana {
+  margin: 4px 0 0;
+  font-size: clamp(3.05rem, 8.2svh, 4.5rem);
+  line-height: 0.95;
+  letter-spacing: 0;
+}
+
+.icon-button,
+.primary-button,
+.secondary-button,
+.ghost-button {
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+
+.icon-button {
+  width: clamp(42px, 6svh, 48px);
+  flex: 0 0 clamp(42px, 6svh, 48px);
+  display: grid;
+  place-items: center;
+  background: rgba(255, 189, 107, 0.18);
+  border-color: rgba(255, 189, 107, 0.35);
+}
+
+.icon-button svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.reading-row {
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: clamp(8px, 1.4svh, 12px);
+}
+
+.reading-row span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.meaning {
+  margin: clamp(10px, 1.8svh, 18px) 0;
+  font-size: clamp(1.12rem, 2.6svh, 1.35rem);
+  line-height: 1.25;
+  color: var(--amber);
+}
+
+.example-block {
+  padding-top: clamp(10px, 1.6svh, 16px);
+  border-top: 1px solid var(--line);
+}
+
+.example-block p,
+.quiz-prompt,
+.quiz-answer {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.example-block p:first-child {
+  font-size: 1.05rem;
+}
+
+.example-block p:last-child {
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.ghost-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--line);
+}
+
+.ghost-button svg,
+.primary-button svg,
+.secondary-button svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.quiz-prompt {
+  margin-top: 8px;
+  color: var(--ink);
+}
+
+.quiz-answer {
+  margin-top: 8px;
+  color: var(--teal);
+  font-weight: 700;
+}
+
+.action-row {
+  gap: 10px;
+  margin-top: clamp(8px, 1.5svh, 14px);
+}
+
+.primary-button,
+.secondary-button {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 14px;
+  font-weight: 800;
+}
+
+.primary-button {
+  background: linear-gradient(135deg, var(--amber), var(--sakura));
+  color: #25131d;
+}
+
+.secondary-button {
+  background: rgba(89, 214, 197, 0.12);
+  border-color: rgba(89, 214, 197, 0.36);
+}
+
+.secondary-button[aria-pressed="true"] {
+  background: rgba(255, 143, 171, 0.2);
+  border-color: rgba(255, 143, 171, 0.52);
+  color: #ffd9e3;
+}
+
+.secondary-button[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button:focus-visible {
+  outline: 3px solid rgba(89, 214, 197, 0.52);
+  outline-offset: 3px;
+}
+
+.stats {
+  gap: 10px;
+  margin-top: clamp(8px, 1.6svh, 16px);
+}
+
+.stats div {
+  flex: 1 1 0;
+  min-height: clamp(52px, 8svh, 72px);
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.stats span {
+  font-size: 1.35rem;
+  line-height: 1;
+  font-weight: 900;
+}
+
+@media (max-width: 820px) {
+  .app {
+    align-items: end;
+    padding: 10px;
+    background:
+      linear-gradient(0deg, rgba(6, 12, 23, 0.97) 0%, rgba(6, 12, 23, 0.8) 45%, rgba(6, 12, 23, 0.12) 100%),
+      url("assets/anime-study.png") center top / auto 58% no-repeat,
+      var(--night);
+  }
+
+  .widget {
+    max-height: calc(100svh - 20px);
+    padding: 14px;
+  }
+
+  .hero-copy {
+    margin: 10px 0;
+  }
+
+  .hero-copy h1 {
+    max-width: 15ch;
+    font-size: 1.55rem;
+  }
+
+  .hero-copy p {
+    font-size: 0.92rem;
+    line-height: 1.35;
+  }
+
+  #wordKana {
+    font-size: 3rem;
+  }
+
+  .primary-button,
+  .secondary-button,
+  .stats div {
+    width: 100%;
+  }
+}
+
+@media (max-width: 820px) and (max-height: 1200px) {
+  .widget {
+    width: min(100%, 430px);
+  }
+
+  .widget__topline {
+    align-items: baseline;
+  }
+
+  .top-meta {
+    gap: 8px;
+  }
+
+  .hero-copy h1 {
+    max-width: 18ch;
+    font-size: 1.48rem;
+  }
+
+  .hero-copy p {
+    max-width: 32ch;
+    margin-top: 6px;
+  }
+
+  .word-panel {
+    padding: 12px;
+  }
+
+  .word-panel__header {
+    gap: 10px;
+  }
+
+  #wordKana {
+    font-size: 2.55rem;
+  }
+
+  .icon-button {
+    min-height: 40px;
+    width: 42px;
+    flex-basis: 42px;
+  }
+
+  .reading-row span {
+    min-height: 28px;
+    padding: 4px 9px;
+  }
+
+  .meaning {
+    margin: 8px 0;
+  }
+
+  .example-block {
+    padding-top: 8px;
+  }
+
+  .quiz-panel {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 10px 12px;
+  }
+
+  .quiz-panel__header {
+    display: contents;
+  }
+
+  .quiz-prompt {
+    grid-column: 1 / 2;
+    grid-row: 2;
+    margin-top: 0;
+  }
+
+  .quiz-answer {
+    grid-column: 1 / -1;
+  }
+
+  .ghost-button {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    min-height: 38px;
+  }
+
+  .primary-button,
+  .secondary-button {
+    min-height: 40px;
+  }
+
+  .stats div {
+    min-height: 48px;
+    padding: 8px 10px;
+  }
+}
+
+@media (max-width: 430px) {
+  .action-row,
+  .stats {
+    flex-direction: column;
+  }
+}
+
+@media (max-height: 760px) {
+  .hero-copy p {
+    display: none;
+  }
+
+  .example-block p:last-child {
+    display: none;
+  }
+
+  .stats div {
+    min-height: 48px;
+    padding: 8px 10px;
+  }
+}
+
+@media (max-height: 640px) {
+  .hero-copy {
+    margin: 8px 0;
+  }
+
+  .quiz-panel {
+    display: none;
+  }
+}

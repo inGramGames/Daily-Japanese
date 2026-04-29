@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daily Japanese Word Widget</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app" aria-labelledby="widget-title">
+      <section class="widget" aria-label="Daily Japanese vocabulary widget">
+        <div class="widget__topline">
+          <p class="eyebrow">Daily kotoba</p>
+          <div class="top-meta">
+            <p class="challenge-day" id="challengeDay"></p>
+            <p class="date" id="todayDate"></p>
+          </div>
+        </div>
+
+        <header class="hero-copy">
+          <h1 id="widget-title">30-day Japanese word sprint</h1>
+          <p>One new word each day, with pronunciation, a quick check, and progress across the full deck.</p>
+        </header>
+
+        <section class="word-panel" aria-live="polite">
+          <div class="word-panel__header">
+            <div>
+              <p class="label">Today's word</p>
+              <h2 id="wordKana"></h2>
+            </div>
+            <button class="icon-button" id="speakButton" type="button" aria-label="Hear pronunciation">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M4 9v6h4l5 4V5L8 9H4Z"></path>
+                <path d="M16.5 8.5a5 5 0 0 1 0 7"></path>
+                <path d="M19 6a8 8 0 0 1 0 12"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="reading-row">
+            <span id="wordKanji"></span>
+            <span id="wordRomaji"></span>
+          </div>
+
+          <p class="meaning" id="wordMeaning"></p>
+
+          <div class="example-block">
+            <p id="exampleJapanese"></p>
+            <p id="exampleEnglish"></p>
+          </div>
+        </section>
+
+        <section class="quiz-panel">
+          <div class="quiz-panel__header">
+            <p class="label">Quick check</p>
+            <button id="revealButton" type="button" class="ghost-button">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              Reveal
+            </button>
+          </div>
+          <p class="quiz-prompt" id="quizPrompt"></p>
+          <p class="quiz-answer" id="quizAnswer" hidden></p>
+        </section>
+
+        <div class="action-row">
+          <button id="learnedButton" class="primary-button" type="button">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M20 6 9 17l-5-5"></path>
+            </svg>
+            Mark learned
+          </button>
+          <button id="favoriteButton" class="secondary-button" type="button" aria-pressed="false">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="m12 3 2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.8 6.2 20.8l1.1-6.4-4.7-4.6 6.5-.9L12 3Z"></path>
+            </svg>
+            Save
+          </button>
+        </div>
+
+        <section class="stats" aria-label="Learning progress">
+          <div>
+            <span id="streakCount">0</span>
+            <p>day streak</p>
+          </div>
+          <div>
+            <span id="learnedCount">0</span>
+            <p>learned</p>
+          </div>
+          <div>
+            <span id="nextWordTime">--:--</span>
+            <p>next word</p>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
